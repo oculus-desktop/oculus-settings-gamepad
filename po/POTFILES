@@ -1,4 +1,5 @@
 src/Plug.vala
+src/Services/Battery.vala
 src/Views/ControllerArt.vala
 src/Views/ControllerDiagram.vala
 src/Views/ControllerPage.vala

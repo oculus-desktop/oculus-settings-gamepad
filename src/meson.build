@@ -1,5 +1,6 @@
 plug_files = files(
     'Plug.vala',
+    'Services/Battery.vala',
     'Views/ControllerArt.vala',
     'Views/ControllerDiagram.vala',
     'Views/ControllerPage.vala',

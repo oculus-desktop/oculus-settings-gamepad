@@ -1,0 +1,112 @@
+# SOME DESCRIPTIVE TITLE.
+# Copyright (C) YEAR THE PACKAGE'S COPYRIGHT HOLDER
+# This file is distributed under the same license as the com.oculusdesktop.settings.gamepad package.
+# FIRST AUTHOR <EMAIL@ADDRESS>, YEAR.
+#
+#, fuzzy
+msgid ""
+msgstr ""
+"Project-Id-Version: com.oculusdesktop.settings.gamepad\n"
+"Report-Msgid-Bugs-To: \n"
+"POT-Creation-Date: 2026-12-06 19:39-0500\n"
+"PO-Revision-Date: YEAR-MO-DA HO:MI+ZONE\n"
+"Last-Translator: FULL NAME <EMAIL@ADDRESS>\n"
+"Language-Team: LANGUAGE <LL@li.org>\n"
+"Language: \n"
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=CHARSET\n"
+"Content-Transfer-Encoding: 8bit\n"
+
+#: src/Plug.vala:19
+msgid "Game Controllers"
+msgstr ""
+
+#: src/Plug.vala:20
+msgid "Check and test game controllers"
+msgstr ""
+
+#: src/Plug.vala:48
+msgid "Test buttons and sticks"
+msgstr ""
+
+#: src/Plug.vala:49
+msgid "Rumble"
+msgstr ""
+
+#: src/Services/Battery.vala:93 src/Services/Battery.vala:113
+msgid "Full"
+msgstr ""
+
+#: src/Services/Battery.vala:96
+msgid "High"
+msgstr ""
+
+#: src/Services/Battery.vala:99
+msgid "Normal"
+msgstr ""
+
+#: src/Services/Battery.vala:102
+msgid "Low"
+msgstr ""
+
+#: src/Services/Battery.vala:105
+msgid "Critically low"
+msgstr ""
+
+#: src/Services/Battery.vala:118
+#, c-format
+msgid "%s, charging"
+msgstr ""
+
+#: src/Services/Battery.vala:120
+msgid "Charging"
+msgstr ""
+
+#: src/Views/ControllerDiagram.vala:23
+msgid "Controller diagram"
+msgstr ""
+
+#: src/Views/ControllerPage.vala:12
+msgid "Controllers"
+msgstr ""
+
+#: src/Views/ControllerPage.vala:16
+msgid "Press buttons and move the sticks to test them."
+msgstr ""
+
+#: src/Views/ControllerPage.vala:17
+msgid ""
+"This controller has no standard button mapping, so the layout below may not "
+"match."
+msgstr ""
+
+#: src/Views/ControllerPage.vala:18
+msgid "Connected"
+msgstr ""
+
+#: src/Views/ControllerPage.vala:45
+msgid "Battery"
+msgstr ""
+
+#: src/Views/ControllerPage.vala:72
+msgid "Test"
+msgstr ""
+
+#: src/Views/ControllerPage.vala:79
+msgid "Vibration"
+msgstr ""
+
+#: src/Views/ControllerPage.vala:81
+msgid "Briefly vibrate the controller"
+msgstr ""
+
+#: src/Views/DevicesView.vala:20
+msgid "No Game Controllers Connected"
+msgstr ""
+
+#: src/Views/DevicesView.vala:21
+msgid ""
+"Connect a controller with USB, or press a button on a paired Bluetooth "
+"controller to wake it. A controller plugged into another computer or paired "
+"with a game console may stay connected there."
+msgstr ""
