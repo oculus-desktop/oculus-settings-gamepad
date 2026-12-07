@@ -1,0 +1,5 @@
+src/Plug.vala
+src/Views/ControllerArt.vala
+src/Views/ControllerDiagram.vala
+src/Views/ControllerPage.vala
+src/Views/DevicesView.vala
