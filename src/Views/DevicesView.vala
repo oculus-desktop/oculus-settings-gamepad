@@ -56,6 +56,7 @@ public class Gamepad.DevicesView : Gtk.Box {
 
         orientation = VERTICAL;
         append (root_stack);
+        append (new DongleBanner ());
 
         monitor = new Manette.Monitor ();
         monitor.device_connected.connect (add_device);

@@ -4,6 +4,7 @@ plug_files = files(
     'Views/ControllerArt.vala',
     'Views/ControllerDiagram.vala',
     'Views/ControllerPage.vala',
+    'Views/DongleBanner.vala',
     'Views/DevicesView.vala',
 )
 
