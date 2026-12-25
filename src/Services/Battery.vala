@@ -42,6 +42,8 @@ public class Gamepad.Battery : GLib.Object {
     public string description { get; private set; default = ""; }
     public bool low { get; private set; default = false; }
 
+    // Held for as long as this is, so that a battery added later is still heard of
+    private UPowerManager? manager = null;
     private UPowerDevice? device = null;
 
     public Battery (string model) {
@@ -54,7 +56,7 @@ public class Gamepad.Battery : GLib.Object {
 
     private async void find () {
         try {
-            var manager = yield GLib.Bus.get_proxy<UPowerManager> (SYSTEM, "org.freedesktop.UPower", "/org/freedesktop/UPower");
+            manager = yield GLib.Bus.get_proxy<UPowerManager> (SYSTEM, "org.freedesktop.UPower", "/org/freedesktop/UPower");
             manager.device_added.connect ((path) => try_device.begin (path));
             foreach (var path in manager.enumerate_devices ()) {
                 yield try_device (path);

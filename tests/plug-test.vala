@@ -24,6 +24,8 @@ public class Fakes : Object {
     public FakeUPower upower = new FakeUPower ();
     public FakeDevice pad = new FakeDevice () { model = "Test Pad", battery_level = 6 };
     public FakeDevice mouse = new FakeDevice () { model = "Test Pad", device_type = 5 };
+    // Not enumerated: UPower only announces it later
+    public FakeDevice late = new FakeDevice () { model = "Late Pad", battery_level = 8 };
     private DBusConnection connection;
     private string address;
     private MainContext context = new MainContext ();
@@ -44,6 +46,7 @@ public class Fakes : Object {
             connection.register_object ("/org/freedesktop/UPower", upower);
             connection.register_object ("/org/freedesktop/UPower/devices/pad", pad);
             connection.register_object ("/org/freedesktop/UPower/devices/mouse", mouse);
+            connection.register_object ("/org/freedesktop/UPower/devices/late", late);
             connection.call_sync (
                 "org.freedesktop.DBus", "/org/freedesktop/DBus", "org.freedesktop.DBus", "RequestName",
                 new Variant ("(su)", "org.freedesktop.UPower", 0), null, DBusCallFlags.NONE, -1
@@ -53,6 +56,17 @@ public class Fakes : Object {
         }
         ready.push (true);
         new MainLoop (context).run ();
+    }
+
+    public void add_late_pad () {
+        try {
+            connection.emit_signal (
+                null, "/org/freedesktop/UPower", "org.freedesktop.UPower", "DeviceAdded",
+                new Variant ("(o)", "/org/freedesktop/UPower/devices/late")
+            );
+        } catch (Error e) {
+            error (e.message);
+        }
     }
 
     public void pad_reports (uint32 level, uint32 state) {
@@ -139,7 +153,15 @@ private void the_battery_is_the_controllers_own () {
     wait_for (() => !battery.available, "nothing to show");
 }
 
-// Not covered: a battery that UPower only adds later. The plug drops its UPower proxy and never hears of it.
+private void a_battery_that_appears_later_is_picked_up () {
+    var battery = new Gamepad.Battery ("Late Pad");
+    settle (500);
+    assert_false (battery.available);
+
+    fakes.add_late_pad ();
+    wait_for (() => battery.available, "the late battery");
+    assert_cmpstr (battery.description, CompareOperator.EQ, "Full");
+}
 
 private uint8[] render (Gamepad.ControllerArt art) {
     var surface = new Cairo.ImageSurface (
@@ -321,6 +343,7 @@ public static int main (string[] args) {
     plug = new Gamepad.Plug ();
 
     Test.add_func ("/gamepad/battery", the_battery_is_the_controllers_own);
+    Test.add_func ("/gamepad/late-battery", a_battery_that_appears_later_is_picked_up);
     Test.add_func ("/gamepad/picture", every_button_and_stick_shows_on_the_picture);
     Test.add_func ("/gamepad/search", the_plug_is_found_by_searching);
     Test.add_func ("/gamepad/no-controller", with_no_controller_the_page_says_so);
