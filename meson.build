@@ -29,3 +29,13 @@ config_file = configure_file(
 subdir('data')
 subdir('src')
 subdir('po')
+
+# The plug's own sources, built into a program that runs them
+test_program = executable(
+    'test-plug',
+    plug_files, config_file, files('tests' / 'plug-test.vala'),
+    dependencies: [plug_deps, meson.get_compiler('c').find_library('m')],
+    build_by_default: false
+)
+
+subdir('tests')
