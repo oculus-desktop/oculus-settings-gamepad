@@ -58,6 +58,12 @@ public class Fakes : Object {
         new MainLoop (context).run ();
     }
 
+    /* The pad back to how it was first reported */
+    public void reset () {
+        pad.battery_level = 6;
+        pad.state = 2;
+    }
+
     public void add_late_pad () {
         try {
             connection.emit_signal (
@@ -223,6 +229,40 @@ private void every_button_and_stick_shows_on_the_picture () {
 
 private Switchboard.Plug plug;
 
+/* Fixtures: every case starts with the fake pad as at first and a folder of its own for the fake pkexec, and
+   leaves no window behind */
+private string search_path;
+
+private void set_up (void* fixture) {
+    fakes.reset ();
+    try {
+        temp_dir = DirUtils.make_tmp ("gamepad-test-XXXXXX");
+    } catch (FileError e) {
+        error (e.message);
+    }
+    Environment.set_variable ("PATH", temp_dir + ":" + search_path, true);
+}
+
+private void tear_down (void* fixture) {
+    foreach (unowned var window in Gtk.Window.list_toplevels ()) {
+        ((Gtk.Window) window).destroy ();
+    }
+    FileUtils.unlink (Path.build_filename (temp_dir, "pkexec"));
+    FileUtils.unlink (Path.build_filename (temp_dir, "asked"));
+    DirUtils.remove (temp_dir);
+    Environment.set_variable ("PATH", search_path, true);
+}
+
+private void set_up_plug (void* fixture) {
+    set_up (fixture);
+    plug = new Gamepad.Plug ();
+}
+
+private void tear_down_plug (void* fixture) {
+    tear_down (fixture);
+    plug = null;
+}
+
 private void the_plug_is_found_by_searching () {
     assert_cmpstr (plug.code_name, CompareOperator.EQ, "com.oculusdesktop.settings.gamepad");
     assert_true (plug.supported_settings.has_key ("input/gamepad"));
@@ -248,7 +288,6 @@ private void with_no_controller_the_page_says_so () {
     var stack = (Gtk.Stack) all (widget, typeof (Gtk.Stack))[0];
     assert_cmpstr (stack.visible_child_name, CompareOperator.EQ, "empty");
     assert_cmpuint (all (widget, typeof (Granite.Placeholder)).length, CompareOperator.EQ, 1);
-    window.destroy ();
 }
 
 private void fake_pkexec (int status) {
@@ -296,16 +335,10 @@ private void the_firmware_download_says_how_it_went () {
     } catch (FileError e) {
         error (e.message);
     }
-    window.destroy ();
 }
 
 public static int main (string[] args) {
-    try {
-        temp_dir = DirUtils.make_tmp ("gamepad-test-XXXXXX");
-    } catch (FileError e) {
-        error (e.message);
-    }
-    Environment.set_variable ("PATH", temp_dir + ":" + Environment.get_variable ("PATH"), true);
+    search_path = Environment.get_variable ("PATH");
 
     if (Environment.find_program_in_path ("dbus-daemon") == null) {
         return 77;
@@ -340,14 +373,19 @@ public static int main (string[] args) {
     system.exit_on_close = false;
 
     fakes = new Fakes (bus.get_bus_address ());
-    plug = new Gamepad.Plug ();
 
-    Test.add_func ("/gamepad/battery", the_battery_is_the_controllers_own);
-    Test.add_func ("/gamepad/late-battery", a_battery_that_appears_later_is_picked_up);
+    var suite = new TestSuite ("gamepad");
+    suite.add (new TestCase ("battery", set_up, (fixture) => the_battery_is_the_controllers_own (), tear_down));
+    suite.add (new TestCase ("late-battery", set_up,
+                             (fixture) => a_battery_that_appears_later_is_picked_up (), tear_down));
+    suite.add (new TestCase ("search", set_up_plug, (fixture) => the_plug_is_found_by_searching (), tear_down_plug));
+    suite.add (new TestCase ("no-controller", set_up_plug,
+                             (fixture) => with_no_controller_the_page_says_so (), tear_down_plug));
+    suite.add (new TestCase ("firmware", set_up,
+                             (fixture) => the_firmware_download_says_how_it_went (), tear_down));
+    TestSuite.get_root ().add_suite ((owned) suite);
+    // Drawing only: nothing to set up
     Test.add_func ("/gamepad/picture", every_button_and_stick_shows_on_the_picture);
-    Test.add_func ("/gamepad/search", the_plug_is_found_by_searching);
-    Test.add_func ("/gamepad/no-controller", with_no_controller_the_page_says_so);
-    Test.add_func ("/gamepad/firmware", the_firmware_download_says_how_it_went);
 
     // Leaving at once: GTestDBus stops its daemon when this process is gone
     Process.exit (Test.run ());
