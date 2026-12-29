@@ -6,7 +6,7 @@ Settings panel (Hardware) that lists game controllers and tests their buttons, s
 
 You'll need the following dependencies:
 
-* libswitchboard-3-dev
+* liborbylissettings-dev
 * libgranite-7-dev
 * meson
 * valac

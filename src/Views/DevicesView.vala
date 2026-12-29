@@ -15,7 +15,7 @@ public class Gamepad.DevicesView : Gtk.Box {
         var headerbar = new Adw.HeaderBar () {
             show_title = false
         };
-        headerbar.add_css_class (Granite.STYLE_CLASS_FLAT);
+        headerbar.add_css_class ("flat");
 
         var placeholder = new Granite.Placeholder (_("No Game Controllers Connected")) {
             description = _("Connect a controller with USB, or press a button on a paired Bluetooth controller to wake it. A controller plugged into another computer or paired with a game console may stay connected there."),

@@ -17,12 +17,12 @@ BuildRequires:  pkgconfig(gee-0.8)
 BuildRequires:  pkgconfig(gio-2.0)
 BuildRequires:  pkgconfig(glib-2.0)
 BuildRequires:  pkgconfig(gobject-2.0)
-BuildRequires:  pkgconfig(granite-7) >= 7.7.0
+BuildRequires:  pkgconfig(granite-9) >= 9.0.0
 BuildRequires:  pkgconfig(gtk4) >= 4.22.0
 BuildRequires:  pkgconfig(libadwaita-1)
 BuildRequires:  pkgconfig(manette-0.2)
-BuildRequires:  pkgconfig(switchboard-3)
-Requires:       oculus-settings
+BuildRequires:  pkgconfig(orbylissettings)
+Requires:       orbylis-settings
 # Controller access itself (hidraw/uinput ACLs for Steam Input) comes from the image's udev rules, see docs/adr/0013-game-controllers.md
 Recommends:     steam-devices
 
@@ -54,7 +54,7 @@ xvfb-run -a -s '-screen 0 1280x800x24' dbus-run-session -- meson test -C %{_vpat
 
 %files
 %license %{_licensedir}/%{name}/COPYING
-%{_libdir}/switchboard-3/hardware/libgamepad.so
+%{_libdir}/orbylissettings/hardware/libgamepad.so
 %{_datadir}/metainfo/com.oculusdesktop.settings.gamepad.metainfo.xml
 
 %changelog
